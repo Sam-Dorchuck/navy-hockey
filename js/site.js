@@ -19,13 +19,18 @@ const PAGE = document.body.dataset.page || "home";
   if(h.startsWith("#item-"))   return location.replace("store.html" + h);
 })();
 
+/* store closed: nobody lands on the store page or an item sheet */
+if(!STORE_OPEN && (PAGE === "store" || location.hash.startsWith("#item-") || location.hash === "#merch")){
+  location.replace("index.html");
+}
+
 /* ---------- header + footer, shared by every page ---------- */
 (function shell(){
   const NAV = [
     ["schedule","schedule.html","Schedule"],
     ["roster","roster.html","Roster"],
     ["future-mids","future-mids.html","Future Mids"],
-    ["store","store.html","Store"],
+    ...(STORE_OPEN ? [["store","store.html","Store"]] : []),
     ["support","support.html","Support"],
     ["photos","photos.html","Photos"],
     ["rink","rink.html","The Rink"]
@@ -92,7 +97,7 @@ const PAGE = document.body.dataset.page || "home";
           <li><a href="mailto:${OREP_EMAIL}">Capt Dorchuck, O-Rep</a></li>
           <li><a href="future-mids.html">Prospective players</a></li>
           <li><a href="support.html">Support &amp; giving</a></li>
-          <li><a href="${orderLink("Navy Hockey merchandise order")}">Order merchandise</a></li>
+          ${STORE_OPEN ? `<li><a href="${orderLink("Navy Hockey merchandise order")}">Order merchandise</a></li>` : ""}
         </ul>
       </div>
       <div>
@@ -783,6 +788,7 @@ function slugify(s){
   (function shop(){
     const box = document.getElementById("shop");
     if(!box) return;
+    if(!STORE_OPEN){ const sec = box.closest("section"); if(sec) sec.hidden = true; return; }
     box.innerHTML = MERCH.filter(m=>m.photo && m.price && !m.status).slice(0,4).map(m=>`
       <a class="mcard" href="store.html#item-${slugify(m.name)}">
         <div class="ph"><img src="${m.photo}" alt="${esc(m.name)}" loading="lazy"></div>

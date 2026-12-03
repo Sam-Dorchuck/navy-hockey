@@ -239,6 +239,12 @@ const CONTACTS = [
   {role:"Admissions",             who:"USNA Admissions", detail:"http://www.usna.edu/Admissions/Steps-for-Admission/index.php", note:"Start your candidate file here. Admissions decides; hockey does not."}
 ];
 
+/* Team store on/off switch. false hides the Store nav link, the footer
+   "Order merchandise" link, the home-page store section, and sends anyone
+   who lands on store.html back to the home page. Flip to true to reopen.
+   (Closed Dec 2026 — reopen in the new year.) */
+const STORE_OPEN = false;
+
 /* Merchandise order form. Paste the Google Form link between the quotes and
    every "order" button on the page switches to it. Left empty, the buttons
    fall back to emailing Kelly, so the store always works. */
