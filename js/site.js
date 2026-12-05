@@ -107,6 +107,7 @@ if(!STORE_OPEN && (PAGE === "store" || location.hash.startsWith("#item-") || loc
           <li><a href="https://www.instagram.com/usnahockey/">@usnahockey — Men's D3</a></li>
           <li><a href="https://www.instagram.com/navywomenshockey/">@navywomenshockey — Women's D2</a></li>
           <li><a href="${LIVESTREAM}">YouTube — game streams</a></li>
+          ${LIVESTREAM_BACKUP ? `<li><a href="${LIVESTREAM_BACKUP}">YouTube — backup stream</a></li>` : ""}
         </ul>
       </div>
     </div>
@@ -120,6 +121,7 @@ document.querySelectorAll("[data-give]").forEach(a=>{ a.href = DONATE_URL || ("m
 document.querySelectorAll("[data-questionnaire]").forEach(a=>{ a.href = QUESTIONNAIRE_URL; });
 document.querySelectorAll("[data-order]").forEach(a=>{ a.href = orderLink("Navy Hockey merchandise order"); });
 document.querySelectorAll("[data-live]").forEach(a=>{ a.href = LIVESTREAM; });
+document.querySelectorAll("[data-live-backup]").forEach(a=>{ if(LIVESTREAM_BACKUP) a.href = LIVESTREAM_BACKUP; else a.hidden = true; });
 
 /* ---------- game-time helpers (home page + anywhere else) ---------- */
 function faceoff(g){
@@ -135,6 +137,7 @@ const isOver = g => !!g.result || Date.now() > faceoff(g).getTime() + GAME_HOURS
 const isLive = g => !g.result && Date.now() >= faceoff(g).getTime() - PREGAME_HOURS*3600e3 && !isOver(g);
 /* where to watch a game: its own stream link, else ours for home games */
 const streamFor = g => g.stream || (g.home ? LIVESTREAM : "");
+const backupFor = g => g.streamBackup || (g.home ? LIVESTREAM_BACKUP : "");
 const mapsLink = loc => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(loc);
 function gcalLink(g, teamName){
   const s = faceoff(g), e = new Date(s.getTime() + 2.5*3600e3);
@@ -235,7 +238,8 @@ function renderSchedule(teamId){
     if(g.result){
       right = el("div","g-right", `<span class="g-chip ${g.result.w?'w':'l'}">${g.result.w?'W':'L'}</span><span class="g-score">${g.result.score.replace("-","–")}</span>`);
     } else {
-      const watch = streamFor(g) ? `<a class="g-watch" href="${streamFor(g)}">${isLive(g) ? "Watch live" : "Stream"}</a>` : "";
+      const watch = streamFor(g) ? `<a class="g-watch" href="${streamFor(g)}">${isLive(g) ? "Watch live" : "Stream"}</a>`
+        + (backupFor(g) ? `<a class="g-watch" href="${backupFor(g)}">Backup</a>` : "") : "";
       right = el("div","g-right", `<span class="time">${g.time||"TBD"}</span>${watch}`);
     }
     row.appendChild(right);
@@ -643,6 +647,7 @@ function slugify(s){
       <div class="btn-row">
         ${live && streamFor(g)
           ? `<a class="btn btn-lg" href="${streamFor(g)}">Watch live</a>`
+            + (backupFor(g) ? `<a class="btn btn-ghost btn-lg" href="${backupFor(g)}">Backup stream</a>` : "")
           : `<a class="btn btn-lg" href="${gcalLink(g, d1name)}">Add to calendar</a>`}
         <a class="btn btn-ghost btn-lg" href="${mapsLink(g.loc)}">Directions</a>
       </div>
@@ -730,7 +735,7 @@ function slugify(s){
           <div class="gc-loc">${esc(g.loc)}</div>
           <div class="gc-links">
             ${live && st ? `<a href="${st}">Watch live</a>` : `<a href="${gcalLink(g, d1name)}">Add to calendar</a>`}
-            ${st && !live ? `<a href="${st}">Stream</a>` : `<a href="${mapsLink(g.loc)}">Directions</a>`}
+            ${st && !live ? `<a href="${st}">Stream</a>` : live && backupFor(g) ? `<a href="${backupFor(g)}">Backup stream</a>` : `<a href="${mapsLink(g.loc)}">Directions</a>`}
           </div>
         </div>
       </article>`;

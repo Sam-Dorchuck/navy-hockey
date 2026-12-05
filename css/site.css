@@ -575,7 +575,7 @@ footer{background:#050F1D;padding:3rem 0;border-top:1px solid var(--line)}
 .game.is-next .g-opp{font-size:1.75rem}
 .game.marquee{margin-left:0;padding-left:.9rem}
 @media (max-width:620px){
-  .g-right{justify-content:flex-start}
+  .g-right{justify-content:flex-start;flex-wrap:wrap;white-space:normal}
   .game.marquee{margin-left:0;padding-left:.9rem}
 }
 
