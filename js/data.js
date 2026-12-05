@@ -261,7 +261,7 @@ function orderLink(subject){
 const LIVESTREAM = "https://www.youtube.com/@navyicehockey5717/streams";
 /* Backup stream, shown next to every home-game "Watch live" in case the main
    one fails. Set to "" to hide all the backup links. */
-const LIVESTREAM_BACKUP = "https://www.youtube.com/live/KbS21A4k4vU";
+const LIVESTREAM_BACKUP = "https://www.youtube.com/@usnabsc/streams";
 const PREGAME_HOURS = 4;    // stream link goes live this long before faceoff
 const GAME_HOURS    = 3;    // a game is considered over this long after faceoff
 
